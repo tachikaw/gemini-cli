@@ -126,10 +126,16 @@ function charLengthAt(str: string, i: number): number {
 
 // Note: we do not convert alt+z, alt+shift+z, or alt+v here
 // because mac users have alternative hotkeys.
-const MAC_ALT_KEY_CHARACTER_MAP: Record<string, string> = {
+const MAC_ALT_KEY_CHARACTER_MAP: Record<
+  string,
+  string | { name: string; shift?: boolean }
+> = {
   '\u222B': 'b', // "∫" back one word
   '\u0192': 'f', // "ƒ" forward one word
   '\u00B5': 'm', // "µ" toggle markup view
+  '\u03A9': 'z', // "Ω" undo
+  '\u00B8': { name: 'z', shift: true }, // "¸" redo
+  '\u00DB': { name: 'z', shift: true }, // "Û" redo (common variant)
 };
 
 function nonKeyboardEventFilter(
@@ -574,8 +580,17 @@ function* emitKeys(
     } else if (MAC_ALT_KEY_CHARACTER_MAP[ch]) {
       // Note: we do this even if we are not on Mac, because mac users may
       // remotely connect to non-Mac systems.
-      name = MAC_ALT_KEY_CHARACTER_MAP[ch];
+      const mapping = MAC_ALT_KEY_CHARACTER_MAP[ch];
+      if (typeof mapping === 'string') {
+        name = mapping;
+      } else {
+        name = mapping.name;
+        if (mapping.shift) {
+          shift = true;
+        }
+      }
       alt = true;
+      insertable = false;
     } else if (sequence === `${ESC}${ESC}`) {
       // Double escape
       name = 'escape';
