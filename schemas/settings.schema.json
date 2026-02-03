@@ -187,6 +187,20 @@
           "default": false,
           "type": "boolean"
         },
+        "showInlineThinkingFull": {
+          "title": "Show Inline Thinking (Full)",
+          "description": "Show full model thinking details inline.",
+          "markdownDescription": "Show full model thinking details inline.\n\n- Category: `UI`\n- Requires restart: `no`\n- Default: `false`",
+          "default": false,
+          "type": "boolean"
+        },
+        "showInlineThinkingSummary": {
+          "title": "Show Inline Thinking (Summary)",
+          "description": "Show a short summary of model thinking inline.",
+          "markdownDescription": "Show a short summary of model thinking inline.\n\n- Category: `UI`\n- Requires restart: `no`\n- Default: `false`",
+          "default": false,
+          "type": "boolean"
+        },
         "showStatusInTitle": {
           "title": "Show Thoughts in Title",
           "description": "Show Gemini CLI model thoughts in the terminal window title during the working phase",

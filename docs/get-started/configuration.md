@@ -179,6 +179,14 @@ their corresponding top-level category object in your `settings.json` file.
   - **Default:** `false`
   - **Requires restart:** Yes
 
+- **`ui.showInlineThinkingFull`** (boolean):
+  - **Description:** Show full model thinking details inline.
+  - **Default:** `false`
+
+- **`ui.showInlineThinkingSummary`** (boolean):
+  - **Description:** Show a short summary of model thinking inline.
+  - **Default:** `false`
+
 - **`ui.showStatusInTitle`** (boolean):
   - **Description:** Show Gemini CLI model thoughts in the terminal window title
     during the working phase
